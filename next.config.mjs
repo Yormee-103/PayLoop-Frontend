@@ -47,6 +47,32 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+// API requests are served by PayLoop-Backend (Yormee-103/PayLoop-Backend).
+// The browser keeps calling same-origin /api/*, and this rewrite forwards the
+// requests to BACKEND_URL, so no CORS configuration is needed. BACKEND_URL is
+// server-only: it must not be prefixed with NEXT_PUBLIC_.
+function resolveBackendUrl() {
+  const raw = process.env.BACKEND_URL?.trim();
+  if (!raw) return null;
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error(`BACKEND_URL is not a valid URL: "${raw}"`);
+  }
+  if (url.protocol !== "https:" && url.protocol !== "http:") {
+    throw new Error(`BACKEND_URL must use http or https, got "${url.protocol}"`);
+  }
+  return url.toString().replace(/\/+$/, "");
+}
+
+const backendUrl = resolveBackendUrl();
+if (!backendUrl) {
+  console.warn(
+    "[payloop] BACKEND_URL is not set: /api/* (faucet, feedback, health) will return 404.",
+  );
+}
+
 /** @type {import('next').NextConfig} */
 const baseConfig = {
   reactStrictMode: true,
@@ -55,6 +81,15 @@ const baseConfig = {
       {
         source: "/(.*)",
         headers: buildSecurityHeaders(),
+      },
+    ];
+  },
+  async rewrites() {
+    if (!backendUrl) return [];
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${backendUrl}/api/:path*`,
       },
     ];
   },
