@@ -69,7 +69,11 @@ export function Modal({
   if (!open) return null;
 
   return (
-    <div className={backdropClassName} {...modalAriaProps(titleId)} onClick={onClose}>
+    <div
+      className={backdropClassName}
+      {...modalAriaProps(titleId)}
+      onClick={onClose}
+    >
       <div
         ref={panelRef}
         tabIndex={-1}

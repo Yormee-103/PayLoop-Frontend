@@ -113,7 +113,10 @@ const slides = [
 export default function PitchPage() {
   const [i, setI] = useState(0);
 
-  const next = useCallback(() => setI((n) => Math.min(slides.length - 1, n + 1)), []);
+  const next = useCallback(
+    () => setI((n) => Math.min(slides.length - 1, n + 1)),
+    [],
+  );
   const prev = useCallback(() => setI((n) => Math.max(0, n - 1)), []);
 
   useEffect(() => {
@@ -160,7 +163,10 @@ export default function PitchPage() {
         </div>
         <ul className="space-y-3">
           {s.bullets.map((b, idx) => (
-            <li key={idx} className="flex gap-3 text-base text-slate-200 sm:text-lg">
+            <li
+              key={idx}
+              className="flex gap-3 text-base text-slate-200 sm:text-lg"
+            >
               <span className="mt-0.5 text-brand-400">•</span>
               <span>{b}</span>
             </li>
@@ -179,7 +185,9 @@ export default function PitchPage() {
               onClick={() => setI(n)}
               aria-label={`Go to slide ${n + 1}`}
               className={`h-2 rounded-full transition-all ${
-                n === i ? "w-6 bg-brand-400" : "w-2 bg-white/20 hover:bg-white/40"
+                n === i
+                  ? "w-6 bg-brand-400"
+                  : "w-2 bg-white/20 hover:bg-white/40"
               }`}
             />
           ))}

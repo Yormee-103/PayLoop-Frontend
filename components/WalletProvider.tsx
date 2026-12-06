@@ -49,7 +49,9 @@ const WalletContext = createContext<WalletContextValue | null>(null);
 export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [address, setAddress] = useState<string | null>(null);
   const [network, setNetwork] = useState<string | null>(null);
-  const [networkPassphrase, setNetworkPassphrase] = useState<string | null>(null);
+  const [networkPassphrase, setNetworkPassphrase] = useState<string | null>(
+    null,
+  );
   const [walletId, setWalletId] = useState<WalletId>(DEFAULT_WALLET_ID);
   const [installed, setInstalled] = useState(true);
   const [connecting, setConnecting] = useState(false);
@@ -73,13 +75,18 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       // to use the address we persisted. Freighter can be verified read-only.
       const isKitWallet = id !== "freighter";
       const detectedAddress = state.address;
-      const restoredAddress = detectedAddress ?? (isKitWallet ? stored?.address ?? null : null);
+      const restoredAddress =
+        detectedAddress ?? (isKitWallet ? (stored?.address ?? null) : null);
 
       setInstalled(state.installed || isKitWallet);
       if (!restoredAddress) return;
       // If a wallet reports a different account than the one saved, ask the
       // user to reconnect rather than showing a stale address.
-      if (stored?.address && detectedAddress && stored.address !== detectedAddress) {
+      if (
+        stored?.address &&
+        detectedAddress &&
+        stored.address !== detectedAddress
+      ) {
         storeWallet(id, null);
         return;
       }
@@ -144,7 +151,9 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         setInstalled(true);
         setAddress(connectedAddress);
         setNetwork(state.network ?? config.network);
-        setNetworkPassphrase(state.networkPassphrase ?? config.networkPassphrase);
+        setNetworkPassphrase(
+          state.networkPassphrase ?? config.networkPassphrase,
+        );
         storeWallet(target, connectedAddress);
         return true;
       } catch (cause) {
@@ -154,7 +163,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         setConnecting(false);
       }
     },
-    [walletId]
+    [walletId],
   );
 
   const disconnect = useCallback(async () => {
@@ -176,7 +185,9 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const wrongNetwork = Boolean(
-    address && networkPassphrase && networkPassphrase !== config.networkPassphrase
+    address &&
+    networkPassphrase &&
+    networkPassphrase !== config.networkPassphrase,
   );
 
   const value = useMemo(
@@ -212,7 +223,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       disconnect,
       openWalletPicker,
       closeWalletPicker,
-    ]
+    ],
   );
 
   return (

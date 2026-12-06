@@ -40,7 +40,7 @@ export function VolumeChart({
               className="flex h-full flex-1 flex-col items-center justify-end gap-1"
               title={`${b.label}: ${formatAmount(
                 b.amount,
-                getTokenConfig(b.tokenId).decimals
+                getTokenConfig(b.tokenId).decimals,
               )} ${symbol}`}
             >
               <div

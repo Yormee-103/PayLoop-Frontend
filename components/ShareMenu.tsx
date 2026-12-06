@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Invoice } from "@/lib/contract";
-import { buildEmailUrl, buildReminder, buildWhatsAppUrl, shareReminder } from "@/lib/reminders";
+import {
+  buildEmailUrl,
+  buildReminder,
+  buildWhatsAppUrl,
+  shareReminder,
+} from "@/lib/reminders";
 import { useTokenMeta } from "@/lib/use-token-meta";
 
 type Props = {
@@ -57,7 +62,10 @@ export function ShareMenu({
 
   async function nativeShare() {
     const message = buildReminder(invoice, undefined, token);
-    const shared = await shareReminder(message, `PayLoop invoice #${invoice.id}`);
+    const shared = await shareReminder(
+      message,
+      `PayLoop invoice #${invoice.id}`,
+    );
     if (shared) {
       showFeedback("Shared ✓");
       setOpen(false);
@@ -67,7 +75,8 @@ export function ShareMenu({
   }
 
   const message = buildReminder(invoice, undefined, token);
-  const hasNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+  const hasNativeShare =
+    typeof navigator !== "undefined" && typeof navigator.share === "function";
 
   return (
     <div ref={rootRef} className={`relative ${className}`}>
@@ -87,7 +96,11 @@ export function ShareMenu({
             align === "right" ? "right-0" : "left-0"
           }`}
         >
-          <button type="button" onClick={copyMessage} className="btn-ghost w-full justify-start text-xs">
+          <button
+            type="button"
+            onClick={copyMessage}
+            className="btn-ghost w-full justify-start text-xs"
+          >
             Copy reminder
           </button>
           <a
@@ -107,7 +120,11 @@ export function ShareMenu({
             Email
           </a>
           {hasNativeShare && (
-            <button type="button" onClick={nativeShare} className="btn-ghost w-full justify-start text-xs">
+            <button
+              type="button"
+              onClick={nativeShare}
+              className="btn-ghost w-full justify-start text-xs"
+            >
               Share...
             </button>
           )}
@@ -116,7 +133,9 @@ export function ShareMenu({
 
       {fallback && (
         <div className="absolute right-0 z-20 mt-2 w-72 rounded-xl border border-amber-400/30 bg-slate-950/95 p-3 text-xs shadow-xl">
-          <p className="mb-2 text-amber-200">Clipboard access failed. Copy the reminder manually:</p>
+          <p className="mb-2 text-amber-200">
+            Clipboard access failed. Copy the reminder manually:
+          </p>
           <textarea
             readOnly
             value={fallback}
@@ -124,7 +143,11 @@ export function ShareMenu({
             onFocus={(e) => e.currentTarget.select()}
           />
           <div className="mt-2 flex justify-end gap-2">
-            <button type="button" onClick={() => setFallback(null)} className="btn-ghost text-xs">
+            <button
+              type="button"
+              onClick={() => setFallback(null)}
+              className="btn-ghost text-xs"
+            >
               Close
             </button>
           </div>

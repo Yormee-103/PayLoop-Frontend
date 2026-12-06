@@ -23,7 +23,7 @@ export function BankSelect({ id, value, onChange, disabled }: Props) {
     const q = query.trim().toLowerCase();
     if (!q) return BANKS;
     return BANKS.filter(
-      (b) => b.name.toLowerCase().includes(q) || b.code.includes(q)
+      (b) => b.name.toLowerCase().includes(q) || b.code.includes(q),
     );
   }, [query]);
 

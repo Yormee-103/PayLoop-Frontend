@@ -22,8 +22,7 @@ export type StatementRange = {
 };
 
 export type RangeResult =
-  | { ok: true; range: StatementRange }
-  | { ok: false; error: string };
+  { ok: true; range: StatementRange } | { ok: false; error: string };
 
 export type Statement = {
   rows: StatementInvoice[];
@@ -43,7 +42,12 @@ function localMidnightSeconds(value: string, addDays = 0): bigint | null {
   const [y, m, d] = [Number(match[1]), Number(match[2]), Number(match[3])];
   const date = new Date(y, m - 1, d + addDays);
   // Reject dates such as 2026-02-31 that `Date` would silently roll over.
-  if (addDays === 0 && (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d)) {
+  if (
+    addDays === 0 &&
+    (date.getFullYear() !== y ||
+      date.getMonth() !== m - 1 ||
+      date.getDate() !== d)
+  ) {
     return null;
   }
   return BigInt(Math.floor(date.getTime() / 1000));
@@ -57,10 +61,14 @@ export function parseRange(from: string, to: string): RangeResult {
     return { ok: false, error: "Choose a start and an end date." };
   }
   if (from > to) {
-    return { ok: false, error: "The start date must be on or before the end date." };
+    return {
+      ok: false,
+      error: "The start date must be on or before the end date.",
+    };
   }
   const endSec = localMidnightSeconds(to, 1);
-  if (endSec === null) return { ok: false, error: "Choose a start and an end date." };
+  if (endSec === null)
+    return { ok: false, error: "Choose a start and an end date." };
   return { ok: true, range: { startSec, endSec } };
 }
 
@@ -72,11 +80,12 @@ export function parseRange(from: string, to: string): RangeResult {
 export function buildStatement(
   invoices: readonly StatementInvoice[],
   address: string,
-  range: StatementRange
+  range: StatementRange,
 ): Statement {
   let undated = 0;
   const rows = invoices.filter((invoice) => {
-    if (invoice.status !== "Paid" || invoice.freelancer !== address) return false;
+    if (invoice.status !== "Paid" || invoice.freelancer !== address)
+      return false;
     if (invoice.paidAt <= 0n) {
       undated += 1;
       return false;

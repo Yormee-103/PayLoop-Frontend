@@ -3,11 +3,7 @@
 // breaks the wallet-agnostic UX promised by issue #34.
 
 export type WalletAction =
-  | "connect"
-  | "detect"
-  | "sign"
-  | "network"
-  | "disconnect";
+  "connect" | "detect" | "sign" | "network" | "disconnect";
 
 export const WALLET_NOT_FOUND_MESSAGE =
   "Wallet not found. Install or enable a supported wallet, then try again.";
@@ -29,7 +25,8 @@ function causeMessage(cause: unknown): string {
     const nested = (cause as { error?: unknown }).error;
     if (nested && typeof nested === "object") {
       const nestedMessage = (nested as { message?: unknown }).message;
-      if (typeof nestedMessage === "string" && nestedMessage) return nestedMessage;
+      if (typeof nestedMessage === "string" && nestedMessage)
+        return nestedMessage;
     }
   }
   return "";
@@ -37,14 +34,20 @@ function causeMessage(cause: unknown): string {
 
 export function walletErrorMessage(
   cause: unknown,
-  action: WalletAction = "connect"
+  action: WalletAction = "connect",
 ): string {
   const raw = causeMessage(cause).toLowerCase();
 
-  if (/different network|wrong network|network mismatch|networkpassphrase/.test(raw)) {
+  if (
+    /different network|wrong network|network mismatch|networkpassphrase/.test(
+      raw,
+    )
+  ) {
     return WRONG_NETWORK_MESSAGE;
   }
-  if (/not found|not installed|not available|install|missing|no wallet/.test(raw)) {
+  if (
+    /not found|not installed|not available|install|missing|no wallet/.test(raw)
+  ) {
     return WALLET_NOT_FOUND_MESSAGE;
   }
   if (/declin|reject|cancel|denied|user refused/.test(raw)) {

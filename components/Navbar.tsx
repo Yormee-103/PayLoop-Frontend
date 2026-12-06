@@ -88,7 +88,10 @@ export function Navbar() {
           <span className="text-lg tracking-tight">PayLoop</span>
         </Link>
 
-        <nav aria-label={t("nav.primary")} className="hidden items-center gap-1 lg:flex">
+        <nav
+          aria-label={t("nav.primary")}
+          className="hidden items-center gap-1 lg:flex"
+        >
           {links.map((l) => (
             <Link
               key={l.href}
@@ -116,7 +119,9 @@ export function Navbar() {
           </button>
           <button
             onClick={toggle}
-            title={theme === "dark" ? t("nav.switchToLight") : t("nav.switchToDark")}
+            title={
+              theme === "dark" ? t("nav.switchToLight") : t("nav.switchToDark")
+            }
             aria-label={t("nav.toggleTheme")}
             className="btn-ghost h-9 w-9 px-0 text-base"
           >
@@ -198,8 +203,8 @@ export function Navbar() {
           className="border-t border-amber-500/20 bg-amber-500/10 px-4 py-2.5 text-sm text-amber-100"
         >
           <div className="mx-auto max-w-5xl">
-            Your wallet is on another Stellar network. Switch it to {config.network} before
-            creating or paying an invoice.
+            Your wallet is on another Stellar network. Switch it to{" "}
+            {config.network} before creating or paying an invoice.
           </div>
         </div>
       )}
@@ -211,7 +216,9 @@ export function Navbar() {
         >
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-semibold text-rose-300">{t("nav.connectionError")}</span>
+              <span className="font-semibold text-rose-300">
+                {t("nav.connectionError")}
+              </span>
               <span>{error}</span>
               {(!installed ||
                 error.toLowerCase().includes("freighter") ||

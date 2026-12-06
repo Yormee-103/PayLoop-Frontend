@@ -22,7 +22,11 @@ export function ConnectPrompt({
     >
       {title && <h1 className="text-xl font-bold">{title}</h1>}
       <p className={messageClassName}>{message}</p>
-      <button onClick={openWalletPicker} disabled={connecting} className="btn-primary">
+      <button
+        onClick={openWalletPicker}
+        disabled={connecting}
+        className="btn-primary"
+      >
         {connecting ? "Connecting…" : "Connect wallet"}
       </button>
     </div>

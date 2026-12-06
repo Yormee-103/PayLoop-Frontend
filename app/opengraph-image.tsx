@@ -8,43 +8,41 @@ export const alt = "PayLoop invoice preview";
 // /pay/[id]. Purely text based so it needs no logo asset or remote font.
 export default function OpengraphImage() {
   return new ImageResponse(
-    (
+    <div
+      style={{
+        display: "flex",
+        width: "100%",
+        height: "100%",
+        flexDirection: "column",
+        justifyContent: "center",
+        gap: 28,
+        padding: 80,
+        background: "#0b1220",
+        color: "#f8fafc",
+      }}
+    >
       <div
         style={{
           display: "flex",
-          width: "100%",
-          height: "100%",
-          flexDirection: "column",
+          alignItems: "center",
           justifyContent: "center",
-          gap: 28,
-          padding: 80,
-          background: "#0b1220",
-          color: "#f8fafc",
+          width: 96,
+          height: 96,
+          borderRadius: 24,
+          background: "#6d5efc",
+          fontSize: 56,
+          fontWeight: 700,
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 96,
-            height: 96,
-            borderRadius: 24,
-            background: "#6d5efc",
-            fontSize: 56,
-            fontWeight: 700,
-          }}
-        >
-          P
-        </div>
-        <div style={{ display: "flex", fontSize: 86, fontWeight: 700 }}>
-          PayLoop
-        </div>
-        <div style={{ display: "flex", fontSize: 36, color: "#cbd5e1" }}>
-          Invoice. Get paid in crypto, cash out in Naira.
-        </div>
+        P
       </div>
-    ),
-    size
+      <div style={{ display: "flex", fontSize: 86, fontWeight: 700 }}>
+        PayLoop
+      </div>
+      <div style={{ display: "flex", fontSize: 36, color: "#cbd5e1" }}>
+        Invoice. Get paid in crypto, cash out in Naira.
+      </div>
+    </div>,
+    size,
   );
 }

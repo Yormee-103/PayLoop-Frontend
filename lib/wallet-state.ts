@@ -25,7 +25,7 @@ export type WalletUpdateResult = {
 // wallet that does not expose it still gets the existing behaviour.
 export function isWrongNetwork(networkPassphrase: string | null): boolean {
   return Boolean(
-    networkPassphrase && networkPassphrase !== config.networkPassphrase
+    networkPassphrase && networkPassphrase !== config.networkPassphrase,
   );
 }
 
@@ -33,17 +33,28 @@ export function isWrongNetwork(networkPassphrase: string | null): boolean {
 // error. An empty address means the account was disconnected or revoked.
 export function applyWalletChange(
   current: WalletSnapshot,
-  change: WalletChange
+  change: WalletChange,
 ): WalletUpdateResult {
   if (change.error) {
-    return { next: current, connected: Boolean(current.address), changed: false };
+    return {
+      next: current,
+      connected: Boolean(current.address),
+      changed: false,
+    };
   }
 
   if (!change.address) {
     return {
-      next: { ...current, address: null, network: null, networkPassphrase: null },
+      next: {
+        ...current,
+        address: null,
+        network: null,
+        networkPassphrase: null,
+      },
       connected: false,
-      changed: Boolean(current.address || current.network || current.networkPassphrase),
+      changed: Boolean(
+        current.address || current.network || current.networkPassphrase,
+      ),
     };
   }
 

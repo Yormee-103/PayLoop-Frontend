@@ -28,7 +28,7 @@ export function walletAddressKey(id: WalletId): string {
 }
 
 export function readStoredWallet(
-  store: StorageLike | null = browserStorage()
+  store: StorageLike | null = browserStorage(),
 ): StoredWallet | null {
   if (!store) return null;
   try {
@@ -52,7 +52,7 @@ export function readStoredWallet(
 export function storeWallet(
   id: WalletId,
   address?: string | null,
-  store: StorageLike | null = browserStorage()
+  store: StorageLike | null = browserStorage(),
 ): void {
   if (!store) return;
   try {
@@ -67,7 +67,7 @@ export function storeWallet(
 }
 
 export function clearStoredWallet(
-  store: StorageLike | null = browserStorage()
+  store: StorageLike | null = browserStorage(),
 ): void {
   if (!store) return;
   try {

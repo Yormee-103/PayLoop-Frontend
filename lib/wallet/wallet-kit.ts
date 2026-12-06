@@ -5,7 +5,12 @@
 import { config } from "../config";
 import { walletErrorMessage } from "./errors";
 import { networkName } from "./networks";
-import type { WalletAdapter, WalletChange, WalletNetwork, WalletState } from "./types";
+import type {
+  WalletAdapter,
+  WalletChange,
+  WalletNetwork,
+  WalletState,
+} from "./types";
 import type { Networks } from "@creit.tech/stellar-wallets-kit/types";
 
 type KitWalletId = Exclude<WalletAdapter["id"], "freighter">;
@@ -21,14 +26,7 @@ let kitPromise: Promise<KitModule> | null = null;
 function loadKit(): Promise<KitModule> {
   if (!kitPromise) {
     kitPromise = (async () => {
-      const [
-        sdk,
-        types,
-        xbull,
-        albedo,
-        lobstr,
-        hana,
-      ] = await Promise.all([
+      const [sdk, types, xbull, albedo, lobstr, hana] = await Promise.all([
         import("@creit.tech/stellar-wallets-kit/sdk"),
         import("@creit.tech/stellar-wallets-kit/types"),
         import("@creit.tech/stellar-wallets-kit/modules/xbull"),
@@ -68,7 +66,12 @@ function loadKit(): Promise<KitModule> {
 }
 
 function emptyState(): WalletState {
-  return { installed: false, address: null, network: null, networkPassphrase: null };
+  return {
+    installed: false,
+    address: null,
+    network: null,
+    networkPassphrase: null,
+  };
 }
 
 const KIT_WALLET_NAMES: Record<KitWalletId, string> = {
@@ -90,7 +93,9 @@ export function createWalletKitAdapter(id: KitWalletId): WalletAdapter {
       try {
         const { StellarWalletsKit, ids } = await loadKit();
         StellarWalletsKit.setWallet(ids[id]);
-        StellarWalletsKit.setNetwork(config.networkPassphrase as unknown as Networks);
+        StellarWalletsKit.setNetwork(
+          config.networkPassphrase as unknown as Networks,
+        );
         const { address } = await StellarWalletsKit.getAddress();
         return {
           // Web wallets such as Albedo are reachable without an extension;
@@ -112,7 +117,9 @@ export function createWalletKitAdapter(id: KitWalletId): WalletAdapter {
       try {
         const { StellarWalletsKit, ids } = await loadKit();
         StellarWalletsKit.setWallet(ids[id]);
-        StellarWalletsKit.setNetwork(config.networkPassphrase as unknown as Networks);
+        StellarWalletsKit.setNetwork(
+          config.networkPassphrase as unknown as Networks,
+        );
         const { address } = await StellarWalletsKit.fetchAddress();
         if (!address) throw new Error("No address returned");
         return address;
@@ -175,13 +182,13 @@ export function createWalletKitAdapter(id: KitWalletId): WalletAdapter {
             change.address = event.payload.address || null;
           }
           listener(change);
-        }
+        },
       );
       const offDisconnect = StellarWalletsKit.on(
         KitEventType.DISCONNECT,
         () => {
           if (active) listener({ address: null, disconnected: true });
-        }
+        },
       );
 
       // Some wallets do not emit state changes. Re-read Kit's cached state when

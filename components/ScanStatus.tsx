@@ -13,7 +13,12 @@ export function ScanStatus({
   loading,
   onRetry,
 }: ScanStatusInput & { loading: boolean; onRetry: () => void }) {
-  const message = scanStatusMessage({ error, reachedCap, count, scannedThrough });
+  const message = scanStatusMessage({
+    error,
+    reachedCap,
+    count,
+    scannedThrough,
+  });
   if (!message) return null;
 
   return (

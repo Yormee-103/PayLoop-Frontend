@@ -160,7 +160,10 @@ export function InvoiceCard({
       </div>
 
       {invoice.status === "Pending" && role === "client" && (
-        <Link href={`/pay/${invoice.id}`} className="btn-primary w-full text-sm">
+        <Link
+          href={`/pay/${invoice.id}`}
+          className="btn-primary w-full text-sm"
+        >
           Pay now
         </Link>
       )}

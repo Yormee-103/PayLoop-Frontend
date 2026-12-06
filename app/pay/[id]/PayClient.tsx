@@ -329,9 +329,9 @@ export default function PayClient({ id }: { id: string }) {
                 {!isClient && (
                   <Alert kind="info">
                     This invoice is addressed to{" "}
-                    <AddressChip address={invoice.client} />. You can pay it from{" "}
-                    <AddressChip address={address} /> instead; the payment will
-                    be recorded as coming from your wallet.
+                    <AddressChip address={invoice.client} />. You can pay it
+                    from <AddressChip address={address} /> instead; the payment
+                    will be recorded as coming from your wallet.
                   </Alert>
                 )}
                 {trusted === false ? (

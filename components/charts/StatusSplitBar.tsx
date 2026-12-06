@@ -30,8 +30,7 @@ export function StatusSplitBar({
       </div>
       <div className="flex gap-4 text-xs text-slate-400">
         <span className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-emerald-400" /> Paid (
-          {paid})
+          <span className="h-2 w-2 rounded-full bg-emerald-400" /> Paid ({paid})
         </span>
         <span className="flex items-center gap-1.5">
           <span className="h-2 w-2 rounded-full bg-amber-400" /> Pending (

@@ -4,7 +4,7 @@ import type { Invoice } from "./contract";
 // A zero dueDate means the invoice has no deadline.
 export function isInvoiceOverdue(
   invoice: Pick<Invoice, "status" | "dueDate">,
-  nowMs: number = Date.now()
+  nowMs: number = Date.now(),
 ): boolean {
   return (
     invoice.status === "Pending" &&

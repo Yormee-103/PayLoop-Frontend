@@ -21,7 +21,9 @@ export function StatusBadge({ status }: { status: InvoiceStatus }) {
 /** The red "Overdue" badge. Render it only when `isOverdue(invoice)` is true. */
 export function OverdueBadge({ className = "" }: { className?: string }) {
   return (
-    <span className={`badge bg-red-500/15 text-red-300 ${className}`}>Overdue</span>
+    <span className={`badge bg-red-500/15 text-red-300 ${className}`}>
+      Overdue
+    </span>
   );
 }
 
@@ -57,7 +59,13 @@ export function Alert({
   );
 }
 
-export function TxLink({ hash, label = "View on explorer" }: { hash: string; label?: string }) {
+export function TxLink({
+  hash,
+  label = "View on explorer",
+}: {
+  hash: string;
+  label?: string;
+}) {
   return (
     <a
       href={explorer.tx(hash)}

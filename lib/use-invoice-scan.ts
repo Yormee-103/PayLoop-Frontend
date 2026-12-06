@@ -1,7 +1,11 @@
 "use client";
 
 import { useCallback } from "react";
-import { clearInvoiceScanCache, getAllInvoices, type Invoice } from "./contract";
+import {
+  clearInvoiceScanCache,
+  getAllInvoices,
+  type Invoice,
+} from "./contract";
 import type { InvoiceScanResult } from "./invoice-scan";
 import { useAsyncResource } from "./use-async-resource";
 

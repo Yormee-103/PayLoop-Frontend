@@ -10,12 +10,16 @@ export function WrongNetworkBanner() {
   if (!wrongNetwork) return null;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-4" role="region" aria-label="Network warning">
+    <div
+      className="mx-auto max-w-5xl px-4 pt-4"
+      role="region"
+      aria-label="Network warning"
+    >
       <Alert kind="error">
         <p className="font-semibold">Switch Freighter to Testnet</p>
         <p className="mt-1">
-          PayLoop is running on the Stellar testnet. Creating and paying invoices
-          is disabled until your wallet matches.
+          PayLoop is running on the Stellar testnet. Creating and paying
+          invoices is disabled until your wallet matches.
         </p>
       </Alert>
     </div>

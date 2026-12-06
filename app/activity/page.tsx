@@ -9,11 +9,7 @@ import type { Invoice } from "@/lib/contract";
 import { SettledVolumeChart } from "@/components/charts/SettledVolumeChart";
 import { StatusSplitBar } from "@/components/charts/StatusSplitBar";
 import { useInvoiceScan } from "@/lib/use-invoice-scan";
-import {
-  formatAmount,
-  formatDate,
-  humanizeDescription,
-} from "@/lib/format";
+import { formatAmount, formatDate, humanizeDescription } from "@/lib/format";
 import { config, explorer, getTokenConfig, isConfigured } from "@/lib/config";
 import { TokenAmount } from "@/components/TokenAmount";
 import { bucketSettledVolume } from "@/lib/stats";
@@ -39,7 +35,7 @@ export default function ActivityPage() {
   const scan = useInvoiceScan();
   const invoices = useMemo(
     () => [...scan.invoices].reverse(), // newest first
-    [scan.invoices]
+    [scan.invoices],
   );
   const { loading, error, reachedCap, scannedThrough } = scan;
   const load = scan.retry;
@@ -92,24 +88,19 @@ export default function ActivityPage() {
   }
 
   if (!isConfigured()) {
-    return (
-      <Alert kind="info">The contract isn&apos;t configured yet.</Alert>
-    );
+    return <Alert kind="info">The contract isn&apos;t configured yet.</Alert>;
   }
 
   const normalizedQuery = query.trim().toLowerCase();
   const filteredInvoices = invoices.filter(
     (invoice) =>
       (statusFilter === "all" || invoice.status === statusFilter) &&
-      invoiceMatchesQuery(invoice, normalizedQuery)
+      invoiceMatchesQuery(invoice, normalizedQuery),
   );
   const sortedInvoices = [...filteredInvoices].sort((a, b) =>
-    compareActivityInvoices(a, b, sortKey, sortDirection)
+    compareActivityInvoices(a, b, sortKey, sortDirection),
   );
-  const pageCount = Math.max(
-    1,
-    Math.ceil(sortedInvoices.length / PAGE_SIZE)
-  );
+  const pageCount = Math.max(1, Math.ceil(sortedInvoices.length / PAGE_SIZE));
   const safePage = Math.min(Math.max(page, 1), pageCount);
   const pageStart = (safePage - 1) * PAGE_SIZE;
   const pageEnd = Math.min(pageStart + PAGE_SIZE, sortedInvoices.length);
@@ -144,7 +135,7 @@ export default function ActivityPage() {
   });
   const paidByToken = new Map<string, bigint>();
   paid.forEach((i) =>
-    paidByToken.set(i.token, (paidByToken.get(i.token) ?? 0n) + i.amount)
+    paidByToken.set(i.token, (paidByToken.get(i.token) ?? 0n) + i.amount),
   );
   const { granularity, buckets } = bucketSettledVolume(paid);
 
@@ -231,7 +222,11 @@ export default function ActivityPage() {
           aria-label="Loading activity"
         >
           {[0, 1, 2].map((i) => (
-            <div key={i} className="card h-20 animate-pulse bg-white/5" aria-hidden />
+            <div
+              key={i}
+              className="card h-20 animate-pulse bg-white/5"
+              aria-hidden
+            />
           ))}
         </div>
       ) : invoices.length === 0 ? (
@@ -383,7 +378,10 @@ export default function ActivityPage() {
                           <WalletLink addr={inv.client} />
                         </td>
                         <td className="px-4 py-3 text-right font-semibold">
-                          <TokenAmount amount={inv.amount} tokenId={inv.token} />
+                          <TokenAmount
+                            amount={inv.amount}
+                            tokenId={inv.token}
+                          />
                         </td>
                         <td className="px-4 py-3">
                           <StatusBadge status={inv.status} />
@@ -410,7 +408,10 @@ export default function ActivityPage() {
                           {humanizeDescription(inv.description) || "—"}
                         </span>
                         <span className="ml-2 shrink-0 font-semibold">
-                          <TokenAmount amount={inv.amount} tokenId={inv.token} />
+                          <TokenAmount
+                            amount={inv.amount}
+                            tokenId={inv.token}
+                          />
                         </span>
                       </div>
                       <div className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs text-slate-400">
@@ -494,16 +495,14 @@ function compareInvoiceIds(a: Invoice, b: Invoice): number {
 }
 
 function defaultSortDirection(key: SortKey): SortDirection {
-  return key === "created" || key === "amount" || key === "id"
-    ? "desc"
-    : "asc";
+  return key === "created" || key === "amount" || key === "id" ? "desc" : "asc";
 }
 
 function compareActivityInvoices(
   a: Invoice,
   b: Invoice,
   key: SortKey,
-  direction: SortDirection
+  direction: SortDirection,
 ): number {
   let result = 0;
   switch (key) {
@@ -512,7 +511,7 @@ function compareActivityInvoices(
       break;
     case "description":
       result = humanizeDescription(a.description).localeCompare(
-        humanizeDescription(b.description)
+        humanizeDescription(b.description),
       );
       break;
     case "freelancer":

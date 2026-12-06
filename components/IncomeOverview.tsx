@@ -50,7 +50,10 @@ export function IncomeOverview({ invoices }: { invoices: Invoice[] }) {
               [...overdueTotals.entries()]
                 .sort(([a], [b]) => a.localeCompare(b))
                 .map(([tokenId, amount]) => (
-                  <p key={tokenId} className="mt-1 text-2xl font-bold text-red-300">
+                  <p
+                    key={tokenId}
+                    className="mt-1 text-2xl font-bold text-red-300"
+                  >
                     <TokenAmount amount={amount} tokenId={tokenId} />
                   </p>
                 ))

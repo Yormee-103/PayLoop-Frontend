@@ -52,5 +52,7 @@ export interface WalletAdapter {
   /** Clear the wallet-side session where the wallet supports it. */
   disconnect?(): Promise<void> | void;
   /** Subscribe to account/network/disconnect events from the wallet. */
-  subscribe?(listener: (change: WalletChange) => void): Unsubscribe | Promise<Unsubscribe>;
+  subscribe?(
+    listener: (change: WalletChange) => void,
+  ): Unsubscribe | Promise<Unsubscribe>;
 }

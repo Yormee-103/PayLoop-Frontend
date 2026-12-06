@@ -2,10 +2,7 @@
 // the existing desktop flow keeps its current permission behaviour.
 
 import { config } from "../config";
-import {
-  WALLET_DECLINED_MESSAGE,
-  walletErrorMessage,
-} from "./errors";
+import { WALLET_DECLINED_MESSAGE, walletErrorMessage } from "./errors";
 import { networkName } from "./networks";
 import type {
   Unsubscribe,
@@ -25,7 +22,12 @@ function freighterApi(): Promise<FreighterApi> {
 }
 
 function emptyState(): WalletState {
-  return { installed: false, address: null, network: null, networkPassphrase: null };
+  return {
+    installed: false,
+    address: null,
+    network: null,
+    networkPassphrase: null,
+  };
 }
 
 async function currentState(): Promise<WalletState> {
@@ -76,7 +78,9 @@ export function createFreighterAdapter(): WalletAdapter {
         }
         const address = await api.getAddress();
         if (address.error || !address.address) {
-          throw new Error(walletErrorMessage(address.error ?? "No address", "connect"));
+          throw new Error(
+            walletErrorMessage(address.error ?? "No address", "connect"),
+          );
         }
         return address.address;
       } catch (cause) {
@@ -91,7 +95,9 @@ export function createFreighterAdapter(): WalletAdapter {
           networkPassphrase: config.networkPassphrase,
         });
         if (result.error || !result.signedTxXdr) {
-          throw new Error(walletErrorMessage(result.error ?? "No signature", "sign"));
+          throw new Error(
+            walletErrorMessage(result.error ?? "No signature", "sign"),
+          );
         }
         return result.signedTxXdr;
       } catch (cause) {
@@ -103,17 +109,21 @@ export function createFreighterAdapter(): WalletAdapter {
       try {
         const api = await freighterApi();
         const result = await api.getNetwork();
-        if (result.error) throw new Error(result.error.message ?? "Network error");
+        if (result.error)
+          throw new Error(result.error.message ?? "Network error");
         return {
           network: result.network || networkName(result.networkPassphrase),
-          networkPassphrase: result.networkPassphrase || config.networkPassphrase,
+          networkPassphrase:
+            result.networkPassphrase || config.networkPassphrase,
         };
       } catch (cause) {
         throw new Error(walletErrorMessage(cause, "network"));
       }
     },
 
-    async subscribe(listener: (change: WalletChange) => void): Promise<Unsubscribe> {
+    async subscribe(
+      listener: (change: WalletChange) => void,
+    ): Promise<Unsubscribe> {
       if (typeof window === "undefined") return () => {};
       try {
         const api = await freighterApi();

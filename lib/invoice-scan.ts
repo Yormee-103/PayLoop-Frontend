@@ -36,7 +36,7 @@ function errorMessage(error: unknown): string {
  */
 export async function scanInvoices<T>(
   fetchInvoice: (id: number) => Promise<T | null>,
-  options: ScanOptions = {}
+  options: ScanOptions = {},
 ): Promise<InvoiceScanResult<T>> {
   const startId = options.startId ?? 1;
   const max = options.max ?? 250;
@@ -46,7 +46,9 @@ export async function scanInvoices<T>(
     throw new RangeError("startId must be a positive integer");
   }
   if (!Number.isInteger(max) || max < startId) {
-    throw new RangeError("max must be an integer greater than or equal to startId");
+    throw new RangeError(
+      "max must be an integer greater than or equal to startId",
+    );
   }
   if (!Number.isInteger(batchSize) || batchSize < 1) {
     throw new RangeError("batchSize must be a positive integer");
@@ -69,7 +71,7 @@ export async function scanInvoices<T>(
         } catch (cause) {
           return { id, value: null, error: errorMessage(cause) };
         }
-      })
+      }),
     );
 
     let stop = false;
@@ -104,7 +106,7 @@ export interface ScanCache<T> {
  */
 export function createScanCache<T>(
   ttlMs: number,
-  now: () => number = Date.now
+  now: () => number = Date.now,
 ): ScanCache<T> {
   let entry: { expiresAt: number; promise: Promise<T> } | null = null;
 

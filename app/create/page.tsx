@@ -630,7 +630,9 @@ export default function CreatePage() {
             <button
               type="submit"
               disabled={submitting || wrongNetwork}
-              title={wrongNetwork ? "Switch Freighter to Testnet first" : undefined}
+              title={
+                wrongNetwork ? "Switch Freighter to Testnet first" : undefined
+              }
               className="btn-primary flex-1"
             >
               {submitting ? (

@@ -110,117 +110,117 @@ export function FeedbackWidget() {
         panelClassName="card w-full max-w-md space-y-4"
       >
         <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold">{t("shareFeedbackTitle")}</h2>
-              <button
-                onClick={reset}
-                className="text-slate-400 hover:text-white"
-                aria-label={t("close")}
-              >
-                ✕
-              </button>
+          <h2 className="text-lg font-bold">{t("shareFeedbackTitle")}</h2>
+          <button
+            onClick={reset}
+            className="text-slate-400 hover:text-white"
+            aria-label={t("close")}
+          >
+            ✕
+          </button>
+        </div>
+
+        {state === "done" ? (
+          <div className="space-y-4 py-4 text-center">
+            <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald-500/15 text-2xl">
+              ✓
+            </div>
+            <p className="font-semibold">{t("thanks")}</p>
+            <button onClick={reset} className="btn-ghost w-full">
+              {t("close")}
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={submit} className="space-y-4">
+            <div>
+              <label className="label">How was your experience?</label>
+              <div className="flex gap-1">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    onClick={() => setRating(n)}
+                    className={`text-2xl transition ${
+                      n <= rating
+                        ? "opacity-100"
+                        : "opacity-30 hover:opacity-60"
+                    }`}
+                    aria-label={`${n} star${n > 1 ? "s" : ""}`}
+                    aria-pressed={n <= rating}
+                  >
+                    ⭐
+                  </button>
+                ))}
+              </div>
             </div>
 
-            {state === "done" ? (
-              <div className="space-y-4 py-4 text-center">
-                <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-emerald-500/15 text-2xl">
-                  ✓
-                </div>
-                <p className="font-semibold">{t("thanks")}</p>
-                <button onClick={reset} className="btn-ghost w-full">
-                  {t("close")}
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={submit} className="space-y-4">
-                <div>
-                  <label className="label">How was your experience?</label>
-                  <div className="flex gap-1">
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <button
-                        key={n}
-                        type="button"
-                        onClick={() => setRating(n)}
-                        className={`text-2xl transition ${
-                          n <= rating
-                            ? "opacity-100"
-                            : "opacity-30 hover:opacity-60"
-                        }`}
-                        aria-label={`${n} star${n > 1 ? "s" : ""}`}
-                        aria-pressed={n <= rating}
-                      >
-                        ⭐
-                      </button>
-                    ))}
-                  </div>
-                </div>
+            <div>
+              <label className="label" htmlFor="fb-role">
+                What do you do?{" "}
+                <span className="text-slate-500">(optional)</span>
+              </label>
+              <input
+                id="fb-role"
+                className="input"
+                placeholder="Freelance writer, designer…"
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+                maxLength={40}
+              />
+            </div>
 
-                <div>
-                  <label className="label" htmlFor="fb-role">
-                    What do you do?{" "}
-                    <span className="text-slate-500">(optional)</span>
-                  </label>
-                  <input
-                    id="fb-role"
-                    className="input"
-                    placeholder="Freelance writer, designer…"
-                    value={role}
-                    onChange={(e) => setRole(e.target.value)}
-                    maxLength={40}
-                  />
-                </div>
+            <div>
+              <label className="label" htmlFor="fb-msg">
+                Anything else?
+              </label>
+              <textarea
+                id="fb-msg"
+                className="input min-h-[90px] resize-y"
+                placeholder="What worked, what didn't, what you'd want next…"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                maxLength={2000}
+              />
+            </div>
 
-                <div>
-                  <label className="label" htmlFor="fb-msg">
-                    Anything else?
-                  </label>
-                  <textarea
-                    id="fb-msg"
-                    className="input min-h-[90px] resize-y"
-                    placeholder="What worked, what didn't, what you'd want next…"
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    maxLength={2000}
-                  />
-                </div>
+            {/* Honeypot: hidden from users and assistive tech. */}
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                left: "-10000px",
+                width: "1px",
+                height: "1px",
+                overflow: "hidden",
+              }}
+            >
+              <label htmlFor="fb-website">Website</label>
+              <input
+                id="fb-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
+            </div>
 
-                {/* Honeypot: hidden from users and assistive tech. */}
-                <div
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    left: "-10000px",
-                    width: "1px",
-                    height: "1px",
-                    overflow: "hidden",
-                  }}
-                >
-                  <label htmlFor="fb-website">Website</label>
-                  <input
-                    id="fb-website"
-                    name="website"
-                    type="text"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={website}
-                    onChange={(e) => setWebsite(e.target.value)}
-                  />
-                </div>
+            {err && <p className="text-sm text-red-300">{err}</p>}
 
-                {err && <p className="text-sm text-red-300">{err}</p>}
-
-                <button
-                  type="submit"
-                  disabled={state === "sending"}
-                  className="btn-primary w-full"
-                >
-                  {state === "sending" ? (
-                    <>
-                      <Spinner /> Sending…
-                    </>
-                  ) : (
-                    t("sendFeedbackLabel")
-                  )}
-                </button>
+            <button
+              type="submit"
+              disabled={state === "sending"}
+              className="btn-primary w-full"
+            >
+              {state === "sending" ? (
+                <>
+                  <Spinner /> Sending…
+                </>
+              ) : (
+                t("sendFeedbackLabel")
+              )}
+            </button>
           </form>
         )}
       </Modal>

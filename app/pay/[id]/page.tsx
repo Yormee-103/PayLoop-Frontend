@@ -13,7 +13,9 @@ function isValidInvoiceId(id: string): boolean {
   return /^[1-9]\d*$/.test(id.trim());
 }
 
-export async function generateMetadata({ params }: PayParams): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PayParams): Promise<Metadata> {
   const { id } = await params;
 
   if (!isValidInvoiceId(id)) {
@@ -37,7 +39,7 @@ export async function generateMetadata({ params }: PayParams): Promise<Metadata>
           }`,
           status: invoice.status,
         }
-      : null
+      : null,
   );
 }
 

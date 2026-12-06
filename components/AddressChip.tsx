@@ -29,7 +29,7 @@ export function AddressChip({
     () => () => {
       if (timer.current) clearTimeout(timer.current);
     },
-    []
+    [],
   );
 
   if (!address) return null;
@@ -48,7 +48,9 @@ export function AddressChip({
   }
 
   return (
-    <span className={`inline-flex max-w-full flex-wrap items-center gap-1 ${className}`}>
+    <span
+      className={`inline-flex max-w-full flex-wrap items-center gap-1 ${className}`}
+    >
       <button
         type="button"
         onClick={() => setExpanded((e) => !e)}
@@ -58,7 +60,9 @@ export function AddressChip({
           expanded ? "break-all text-left" : ""
         }`}
       >
-        <span aria-hidden="true">{expanded ? address : shortAddress(address)}</span>
+        <span aria-hidden="true">
+          {expanded ? address : shortAddress(address)}
+        </span>
         <span className="sr-only">{address}</span>
       </button>
       <button
@@ -68,7 +72,11 @@ export function AddressChip({
         title="Copy address"
         className="rounded-sm px-1 text-xs text-slate-400 hover:text-white focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-400"
       >
-        {status === "copied" ? "Copied ✓" : status === "failed" ? "Copy failed" : "Copy"}
+        {status === "copied"
+          ? "Copied ✓"
+          : status === "failed"
+            ? "Copy failed"
+            : "Copy"}
       </button>
       <a
         href={explorer.account(address)}

@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 // description (issue #73). It renders its children unchanged.
 export const metadata: Metadata = {
   title: "Income statement",
-  description: "A printable on-chain income statement with a date range filter.",
+  description:
+    "A printable on-chain income statement with a date range filter.",
 };
 
 export default function StatementLayout({

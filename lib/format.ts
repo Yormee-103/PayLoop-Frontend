@@ -5,7 +5,7 @@ import { config } from "./config.ts";
 
 export function toBaseUnits(
   human: string | number,
-  decimals: number = config.tokenDecimals
+  decimals: number = config.tokenDecimals,
 ): bigint {
   const s = typeof human === "number" ? human.toString() : human.trim();
   if (!s) return 0n;
@@ -13,12 +13,15 @@ export function toBaseUnits(
   const fracPadded = (frac + "0".repeat(decimals)).slice(0, decimals);
   const sign = whole.startsWith("-") ? -1n : 1n;
   const wholeAbs = whole.replace("-", "") || "0";
-  return sign * (BigInt(wholeAbs) * 10n ** BigInt(decimals) + BigInt(fracPadded || "0"));
+  return (
+    sign *
+    (BigInt(wholeAbs) * 10n ** BigInt(decimals) + BigInt(fracPadded || "0"))
+  );
 }
 
 export function fromBaseUnits(
   base: bigint | string | number,
-  decimals: number = config.tokenDecimals
+  decimals: number = config.tokenDecimals,
 ): string {
   const b = typeof base === "bigint" ? base : BigInt(base);
   // Work on the magnitude: BigInt division truncates toward zero and the
@@ -28,7 +31,10 @@ export function fromBaseUnits(
   const abs = negative ? -b : b;
   const divisor = 10n ** BigInt(decimals);
   const whole = abs / divisor;
-  const frac = (abs % divisor).toString().padStart(decimals, "0").replace(/0+$/, "");
+  const frac = (abs % divisor)
+    .toString()
+    .padStart(decimals, "0")
+    .replace(/0+$/, "");
   const sign = negative ? "-" : "";
   return frac ? `${sign}${whole}.${frac}` : `${sign}${whole}`;
 }
@@ -37,13 +43,14 @@ export function fromBaseUnits(
 export function formatAmount(
   base: bigint | string | number,
   decimals: number = config.tokenDecimals,
-  locale: string | undefined = undefined
+  locale: string | undefined = undefined,
 ): string {
   const human = fromBaseUnits(base, decimals);
   const negative = human.startsWith("-");
   const [whole, frac] = (negative ? human.slice(1) : human).split(".");
-  const grouped = new Intl.NumberFormat(locale, { useGrouping: true })
-    .format(BigInt(whole));
+  const grouped = new Intl.NumberFormat(locale, { useGrouping: true }).format(
+    BigInt(whole),
+  );
   const sign = negative ? "-" : "";
   return frac
     ? `${sign}${grouped}${decimalSeparator(locale)}${frac}`
@@ -68,7 +75,10 @@ export function shortAddress(addr: string, chars = 4): string {
   return `${addr.slice(0, chars)}…${addr.slice(-chars)}`;
 }
 
-export function formatDate(unixSeconds: bigint | number, locale?: string): string {
+export function formatDate(
+  unixSeconds: bigint | number,
+  locale?: string,
+): string {
   const n = typeof unixSeconds === "bigint" ? Number(unixSeconds) : unixSeconds;
   if (!n) return "—";
   return new Date(n * 1000).toLocaleDateString(locale, {

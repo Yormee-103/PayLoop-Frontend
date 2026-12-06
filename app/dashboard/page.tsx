@@ -66,7 +66,10 @@ export default function DashboardPage() {
       };
     },
     [address],
-    { enabled: Boolean(address), fallbackError: "Failed to load your invoices." },
+    {
+      enabled: Boolean(address),
+      fallbackError: "Failed to load your invoices.",
+    },
   );
   const invoices = data?.invoices ?? NO_INVOICES;
   const balances = data?.balances ?? NO_BALANCES;
@@ -109,7 +112,9 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className={`grid gap-4 ${clientSummary.count > 0 ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}>
+      <div
+        className={`grid gap-4 ${clientSummary.count > 0 ? "sm:grid-cols-4" : "sm:grid-cols-3"}`}
+      >
         <div className="card">
           <p className="text-sm text-slate-400">Wallet balance</p>
           {tokens.map((t) => (
@@ -139,12 +144,17 @@ export default function DashboardPage() {
             <p className="text-sm text-slate-400">Invoices to pay</p>
             <p className="mt-1 text-2xl font-bold text-rose-300">
               {formatAmount(clientSummary.totalOwed)}{" "}
-              <span className="text-base text-slate-400">{config.tokenSymbol}</span>
+              <span className="text-base text-slate-400">
+                {config.tokenSymbol}
+              </span>
             </p>
             <p className="text-xs text-slate-400">
               {clientSummary.count} pending
               {clientSummary.overdueCount > 0 && (
-                <span className="text-red-300"> · {clientSummary.overdueCount} overdue</span>
+                <span className="text-red-300">
+                  {" "}
+                  · {clientSummary.overdueCount} overdue
+                </span>
               )}
             </p>
           </div>
@@ -177,8 +187,8 @@ export default function DashboardPage() {
               Invoices to pay
             </h2>
             <p className="text-sm text-slate-400">
-              {clientSummary.count} pending · {formatAmount(clientSummary.totalOwed)}{" "}
-              {config.tokenSymbol} owed
+              {clientSummary.count} pending ·{" "}
+              {formatAmount(clientSummary.totalOwed)} {config.tokenSymbol} owed
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -204,7 +214,11 @@ export default function DashboardPage() {
           aria-label="Loading your invoices"
         >
           {[0, 1].map((i) => (
-            <div key={i} className="card h-40 animate-pulse bg-white/5" aria-hidden />
+            <div
+              key={i}
+              className="card h-40 animate-pulse bg-white/5"
+              aria-hidden
+            />
           ))}
         </div>
       ) : invoices.length === 0 ? (
@@ -298,5 +312,3 @@ function RemindersCard({
     </div>
   );
 }
-
-

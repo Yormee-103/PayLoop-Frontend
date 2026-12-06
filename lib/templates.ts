@@ -14,13 +14,48 @@ export type InvoiceTemplate = {
 const STORAGE_KEY = "payloop.templates.custom";
 
 export const BUILTIN_TEMPLATES: InvoiceTemplate[] = [
-  { id: "website-design", name: "Website design", description: "Brand website design and development", amount: "1200" },
-  { id: "mobile-app", name: "Mobile app development", description: "Mobile app development", amount: "2500" },
-  { id: "logo-design", name: "Logo design", description: "Logo design and brand kit", amount: "350" },
-  { id: "content-writing", name: "Content writing", description: "Blog content writing", amount: "500" },
-  { id: "social-pack", name: "Social media pack", description: "Social media graphics and captions", amount: "400" },
-  { id: "web-maintenance", name: "Web maintenance", description: "Monthly website maintenance", amount: "300" },
-  { id: "consulting", name: "Consulting", description: "Consulting session", amount: "150" },
+  {
+    id: "website-design",
+    name: "Website design",
+    description: "Brand website design and development",
+    amount: "1200",
+  },
+  {
+    id: "mobile-app",
+    name: "Mobile app development",
+    description: "Mobile app development",
+    amount: "2500",
+  },
+  {
+    id: "logo-design",
+    name: "Logo design",
+    description: "Logo design and brand kit",
+    amount: "350",
+  },
+  {
+    id: "content-writing",
+    name: "Content writing",
+    description: "Blog content writing",
+    amount: "500",
+  },
+  {
+    id: "social-pack",
+    name: "Social media pack",
+    description: "Social media graphics and captions",
+    amount: "400",
+  },
+  {
+    id: "web-maintenance",
+    name: "Web maintenance",
+    description: "Monthly website maintenance",
+    amount: "300",
+  },
+  {
+    id: "consulting",
+    name: "Consulting",
+    description: "Consulting session",
+    amount: "150",
+  },
 ];
 
 export function loadCustomTemplates(): InvoiceTemplate[] {
@@ -30,9 +65,14 @@ export function loadCustomTemplates(): InvoiceTemplate[] {
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter(
-      (t): t is InvoiceTemplate =>
-        Boolean(t && typeof t.id === "string" && typeof t.name === "string" && typeof t.description === "string" && typeof t.amount === "string")
+    return parsed.filter((t): t is InvoiceTemplate =>
+      Boolean(
+        t &&
+        typeof t.id === "string" &&
+        typeof t.name === "string" &&
+        typeof t.description === "string" &&
+        typeof t.amount === "string",
+      ),
     );
   } catch {
     return [];
@@ -48,11 +88,20 @@ function saveCustomTemplates(templates: InvoiceTemplate[]): void {
   }
 }
 
-export function saveCustomTemplate(name: string, description: string, amount: string): InvoiceTemplate[] {
+export function saveCustomTemplate(
+  name: string,
+  description: string,
+  amount: string,
+): InvoiceTemplate[] {
   const templates = loadCustomTemplates();
   const next = [
     ...templates,
-    { id: `custom-${Date.now()}`, name: name.trim(), description: description.trim(), amount: amount.trim() || "" },
+    {
+      id: `custom-${Date.now()}`,
+      name: name.trim(),
+      description: description.trim(),
+      amount: amount.trim() || "",
+    },
   ];
   saveCustomTemplates(next);
   return next;

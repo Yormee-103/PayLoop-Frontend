@@ -10,15 +10,15 @@ export const FOCUSABLE_SELECTOR = [
 // Small pure pieces of the modal behaviour so focus handling can be tested
 // without a browser. Modal.tsx owns the DOM effects that call these helpers.
 export function getFocusableElements(root: ParentNode): HTMLElement[] {
-  return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-    (element) => element.getAttribute("aria-hidden") !== "true"
-  );
+  return Array.from(
+    root.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+  ).filter((element) => element.getAttribute("aria-hidden") !== "true");
 }
 
 export function nextFocusIndex(
   length: number,
   current: number,
-  backwards: boolean
+  backwards: boolean,
 ): number {
   if (length <= 0) return -1;
   if (current < 0 || current >= length) return backwards ? length - 1 : 0;

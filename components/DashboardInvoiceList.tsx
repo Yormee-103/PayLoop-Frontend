@@ -91,7 +91,7 @@ export function DashboardInvoiceList({ invoices }: { invoices: Invoice[] }) {
 
   function handleTabKeyDown(
     event: KeyboardEvent<HTMLButtonElement>,
-    index: number
+    index: number,
   ) {
     let nextIndex: number | null = null;
     if (event.key === "ArrowRight") {

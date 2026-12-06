@@ -30,8 +30,8 @@ export default function Home() {
           </h1>
           <p className="max-w-md text-base text-slate-400 sm:text-lg">
             PayLoop lets African freelancers invoice foreign clients in USDC on
-            Stellar — settled in seconds, for fractions of a cent — then cash out
-            to Naira.
+            Stellar — settled in seconds, for fractions of a cent — then cash
+            out to Naira.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/create" className="btn-primary">
@@ -82,8 +82,8 @@ export default function Home() {
       <section className="card flex flex-col items-center gap-4 py-10 text-center">
         <h2 className="text-2xl font-bold">Ready to try it?</h2>
         <p className="max-w-md text-slate-400">
-          Connect a Stellar wallet on testnet, grab some test USDC, and
-          run the full invoice-to-payout loop.
+          Connect a Stellar wallet on testnet, grab some test USDC, and run the
+          full invoice-to-payout loop.
         </p>
         <Link href="/create" className="btn-primary">
           Get started

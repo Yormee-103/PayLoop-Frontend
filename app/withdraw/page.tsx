@@ -128,7 +128,9 @@ export default function WithdrawPage() {
                 type="button"
                 className="mb-1 text-xs font-medium text-brand-400 hover:text-brand-300 disabled:text-slate-600"
                 disabled={balance === null || stage === "processing"}
-                onClick={() => balance !== null && setAmount(fromBaseUnits(balance))}
+                onClick={() =>
+                  balance !== null && setAmount(fromBaseUnits(balance))
+                }
               >
                 Max
               </button>

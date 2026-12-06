@@ -9,7 +9,7 @@ export type MetadataInvoice = {
 // Pure so the exact share-card title can be tested without RPC or React.
 export function buildInvoiceMetadata(
   id: string,
-  invoice: MetadataInvoice | null
+  invoice: MetadataInvoice | null,
 ): Metadata {
   const safeId = /^\d+$/.test(id) ? id : "unknown";
   const title = invoice

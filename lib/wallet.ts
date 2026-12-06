@@ -54,7 +54,9 @@ export function getWalletAdapter(id: WalletId): WalletAdapter {
   let adapter = adapters.get(id);
   if (!adapter) {
     adapter =
-      id === "freighter" ? createFreighterAdapter() : createWalletKitAdapter(id);
+      id === "freighter"
+        ? createFreighterAdapter()
+        : createWalletKitAdapter(id);
     adapters.set(id, adapter);
   }
   return adapter;
@@ -71,11 +73,16 @@ export function getActiveWalletId(): WalletId {
 }
 
 function emptyState(): WalletState {
-  return { installed: false, address: null, network: null, networkPassphrase: null };
+  return {
+    installed: false,
+    address: null,
+    network: null,
+    networkPassphrase: null,
+  };
 }
 
 export async function detectWallet(
-  id: WalletId = getActiveWalletId()
+  id: WalletId = getActiveWalletId(),
 ): Promise<WalletState> {
   try {
     return await getWalletAdapter(id).detect();
@@ -85,7 +92,7 @@ export async function detectWallet(
 }
 
 export async function connectWallet(
-  id: WalletId = getActiveWalletId()
+  id: WalletId = getActiveWalletId(),
 ): Promise<string> {
   const address = await getWalletAdapter(id).connect();
   setActiveWallet(id);
@@ -93,13 +100,13 @@ export async function connectWallet(
 }
 
 export async function getWalletNetwork(
-  id: WalletId = getActiveWalletId()
+  id: WalletId = getActiveWalletId(),
 ): Promise<WalletNetwork> {
   return getWalletAdapter(id).getNetwork();
 }
 
 export async function disconnectWallet(
-  id: WalletId = getActiveWalletId()
+  id: WalletId = getActiveWalletId(),
 ): Promise<void> {
   try {
     await getWalletAdapter(id).disconnect?.();
@@ -110,7 +117,7 @@ export async function disconnectWallet(
 
 export async function subscribeWalletChanges(
   id: WalletId,
-  listener: (change: WalletChange) => void
+  listener: (change: WalletChange) => void,
 ): Promise<Unsubscribe> {
   const adapter = getWalletAdapter(id);
   if (!adapter.subscribe) return () => {};

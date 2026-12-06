@@ -69,7 +69,8 @@ export function WalletPicker() {
       )}
 
       <p className="text-xs text-slate-500">
-        You can change wallets at any time by disconnecting and connecting again.
+        You can change wallets at any time by disconnecting and connecting
+        again.
       </p>
     </Modal>
   );

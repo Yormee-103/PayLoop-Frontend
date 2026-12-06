@@ -43,8 +43,8 @@ export default function HelpPage() {
       <div>
         <h1 className="text-2xl font-bold">Help & FAQ</h1>
         <p className="mt-1 text-sm text-slate-400">
-          Everything you need to get paid in USDC and cash out in Naira.
-          Stuck? Start with the{" "}
+          Everything you need to get paid in USDC and cash out in Naira. Stuck?
+          Start with the{" "}
           <Link href="/" className="text-brand-300 hover:underline">
             walkthrough
           </Link>
@@ -59,8 +59,8 @@ export default function HelpPage() {
             q: "What do I need to use PayLoop?",
             a: (
               <>
-                A supported Stellar wallet — Freighter, xBull, Albedo, Lobstr
-                or Hana — switched to Testnet. Browser extensions need to be
+                A supported Stellar wallet — Freighter, xBull, Albedo, Lobstr or
+                Hana — switched to Testnet. Browser extensions need to be
                 installed; web wallets such as Albedo work without one. Your
                 wallet address is your PayLoop account — there&apos;s no
                 separate sign-up.
