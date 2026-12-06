@@ -75,7 +75,7 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-ink-900/80 backdrop-blur">
+    <header className="sticky top-0 z-30 border-b border-white/10 bg-ink-900/80 backdrop-blur-sm">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
         <Link
           href="/"
@@ -230,7 +230,7 @@ export function Navbar() {
             <button
               onClick={clearError}
               aria-label={t("nav.dismissError")}
-              className="rounded p-1 text-rose-300 transition hover:bg-rose-500/20 hover:text-white"
+              className="rounded-sm p-1 text-rose-300 transition hover:bg-rose-500/20 hover:text-white"
             >
               ✕
             </button>

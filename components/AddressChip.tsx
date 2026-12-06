@@ -54,7 +54,7 @@ export function AddressChip({
         onClick={() => setExpanded((e) => !e)}
         aria-expanded={expanded}
         title={expanded ? "Show short address" : "Show full address"}
-        className={`rounded font-mono text-xs underline decoration-dotted underline-offset-2 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 ${
+        className={`rounded-sm font-mono text-xs underline decoration-dotted underline-offset-2 hover:text-white focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-400 ${
           expanded ? "break-all text-left" : ""
         }`}
       >
@@ -66,7 +66,7 @@ export function AddressChip({
         onClick={copy}
         aria-label={`Copy address ${shortAddress(address)}`}
         title="Copy address"
-        className="rounded px-1 text-xs text-slate-400 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+        className="rounded-sm px-1 text-xs text-slate-400 hover:text-white focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-400"
       >
         {status === "copied" ? "Copied ✓" : status === "failed" ? "Copy failed" : "Copy"}
       </button>
@@ -76,7 +76,7 @@ export function AddressChip({
         rel="noopener noreferrer"
         aria-label={`View ${shortAddress(address)} on the explorer (opens in a new tab)`}
         title="View on explorer"
-        className="rounded px-1 text-xs text-brand-300 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
+        className="rounded-sm px-1 text-xs text-brand-300 hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-400"
       >
         <span aria-hidden="true">↗</span>
       </a>

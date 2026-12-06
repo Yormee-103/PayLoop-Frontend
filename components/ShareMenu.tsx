@@ -83,7 +83,7 @@ export function ShareMenu({
 
       {open && (
         <div
-          className={`absolute z-20 mt-2 w-52 rounded-xl border border-white/10 bg-slate-900/95 p-2 shadow-xl backdrop-blur ${
+          className={`absolute z-20 mt-2 w-52 rounded-xl border border-white/10 bg-slate-900/95 p-2 shadow-xl backdrop-blur-sm ${
             align === "right" ? "right-0" : "left-0"
           }`}
         >

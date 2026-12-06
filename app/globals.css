@@ -1,6 +1,20 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Tailwind v4: keep using the existing JavaScript theme (brand, ink and the
+   semantic token colours) and content paths from tailwind.config.ts. */
+@config "../tailwind.config.ts";
+
+/* Tailwind v4 changed the default border colour to currentColor. Keep the v3
+   default so existing `border` utilities look the same. */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
 
 /* Design tokens. Colours are defined once here and used through the semantic
    names in tailwind.config.ts (bg-surface, text-fg, border-line, ...) or
@@ -92,16 +106,26 @@ body {
 @layer components {
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5
-      text-sm font-semibold transition focus:outline-none focus:ring-2
+      text-sm font-semibold transition focus:outline-hidden focus:ring-2
       focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-ink-900
       disabled:cursor-not-allowed disabled:opacity-50;
   }
+  /* Tailwind v4 cannot @apply a custom class such as .btn, so the button
+     variants repeat its utilities. Keep these three lists in sync. */
   .btn-primary {
-    @apply btn bg-brand-500 text-white shadow-md shadow-brand-500/30
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5
+      text-sm font-semibold transition focus:outline-hidden focus:ring-2
+      focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-ink-900
+      disabled:cursor-not-allowed disabled:opacity-50;
+    @apply bg-brand-500 text-white shadow-md shadow-brand-500/30
       hover:bg-brand-400 hover:shadow-brand-400/40;
   }
   .btn-ghost {
-    @apply btn border;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5
+      text-sm font-semibold transition focus:outline-hidden focus:ring-2
+      focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-ink-900
+      disabled:cursor-not-allowed disabled:opacity-50;
+    @apply border;
     border-color: var(--ghost-border);
     background-color: var(--ghost-bg);
     color: var(--ghost-fg);
@@ -111,7 +135,7 @@ body {
     color: var(--ghost-fg-hover);
   }
   .card {
-    @apply rounded-2xl border p-6 backdrop-blur;
+    @apply rounded-2xl border p-6 backdrop-blur-sm;
     border-color: var(--card-border);
     background-color: var(--card-bg);
     color: var(--card-fg);
@@ -125,7 +149,7 @@ body {
   }
   .input {
     @apply w-full rounded-lg border px-3.5 py-2.5 text-sm
-      focus:border-brand-400 focus:outline-none focus:ring-1 focus:ring-brand-400;
+      focus:border-brand-400 focus:outline-hidden focus:ring-1 focus:ring-brand-400;
     border-color: var(--input-border);
     background-color: var(--input-bg);
     color: var(--input-fg);
@@ -147,35 +171,35 @@ body {
 html.light .bg-ink-900\/80,
 html.light .bg-ink-900\/95,
 html.light .bg-ink-900\/60 {
-  background-color: theme("colors.slate.100");
-  border-color: theme("colors.slate.200");
+  background-color: var(--color-slate-100);
+  border-color: var(--color-slate-200);
 }
 html.light .bg-white\/5,
 html.light .bg-white\/\[0\.02\],
 html.light .bg-white\/10 {
-  background-color: theme("colors.slate.200") !important;
+  background-color: var(--color-slate-200) !important;
 }
 html.light .text-slate-400 {
-  color: theme("colors.slate.500");
+  color: var(--color-slate-500);
 }
 html.light .text-slate-300 {
-  color: theme("colors.slate.600");
+  color: var(--color-slate-600);
 }
 html.light .text-slate-500 {
-  color: theme("colors.slate.600");
+  color: var(--color-slate-600);
 }
 html.light .border-white\/5,
 html.light .border-white\/10 {
-  border-color: theme("colors.slate.200");
+  border-color: var(--color-slate-200);
 }
 html.light .divide-white\/5 > :not([hidden]) ~ :not([hidden]) {
-  border-color: theme("colors.slate.200");
+  border-color: var(--color-slate-200);
 }
 html.light .text-emerald-300 {
-  color: theme("colors.emerald.600");
+  color: var(--color-emerald-600);
 }
 html.light .text-amber-300 {
-  color: theme("colors.amber.600");
+  color: var(--color-amber-600);
 }
 html.light .text-brand-200,
 html.light .text-brand-300 {
