@@ -56,6 +56,7 @@ export function Navbar() {
   const {
     address,
     walletName,
+    installed,
     connecting,
     disconnect,
     error,

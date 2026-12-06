@@ -22,9 +22,15 @@ export function WalletPicker() {
     <Modal
       open={pickerOpen}
       onClose={closeWalletPicker}
-      title="Connect a wallet"
-      description="Choose the Stellar wallet you want to use for this session."
+      label="Connect a wallet"
+      panelClassName="card w-full max-w-md space-y-4"
     >
+      <div>
+        <h2 className="text-lg font-bold">Connect a wallet</h2>
+        <p className="mt-1 text-sm text-slate-400">
+          Choose the Stellar wallet you want to use for this session.
+        </p>
+      </div>
       <div className="space-y-2" role="list" aria-label="Supported wallets">
         {WALLET_OPTIONS.map((option) => {
           const isLastUsed = option.id === walletId;
