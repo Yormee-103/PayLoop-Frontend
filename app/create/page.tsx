@@ -9,7 +9,6 @@ import { InvoicePreview } from "@/components/InvoiceDocument";
 import { createInvoice, getAllowedTokenIds } from "@/lib/contract";
 import { TxErrorAlert } from "@/components/TxErrorAlert";
 import { describeError, type ErrorView } from "@/lib/errors";
-import { dueDateError, todayDateInputValue } from "@/lib/invoice-helpers";
 import { errorMessage } from "@/lib/async-resource";
 import {
   dueDateError,
@@ -17,7 +16,6 @@ import {
   todayDateInputValue,
 } from "@/lib/invoice-helpers";
 import { toBaseUnits } from "@/lib/format";
-import { dueDateError, todayDateInputValue } from "@/lib/invoice-helpers";
 import { config, getTokenConfig, isConfigured, tokens } from "@/lib/config";
 import { useTokenMeta } from "@/lib/use-token-meta";
 import { trackEvent } from "@/lib/analytics";

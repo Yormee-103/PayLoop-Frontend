@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useWallet } from "@/components/WalletProvider";
 import { ConnectPrompt } from "@/components/ConnectPrompt";
 import { DashboardInvoiceList } from "@/components/DashboardInvoiceList";
+import { InvoiceCard } from "@/components/InvoiceCard";
 import { IncomeOverview } from "@/components/IncomeOverview";
 import { ShareMenu } from "@/components/ShareMenu";
 import { Alert, EmptyState, Spinner } from "@/components/ui";
