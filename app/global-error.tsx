@@ -31,7 +31,7 @@ export default function GlobalError({
         <div style={{ textAlign: "center", padding: 16 }}>
           <h1>Something went wrong</h1>
           <p style={{ color: "#94a3b8", fontSize: 14 }}>
-            We couldn't load this page. Please try again. If the problem keeps
+            We couldn&apos;t load this page. Please try again. If the problem keeps
             happening, let us know and include the reference ID below.
           </p>
           {error.digest && (
@@ -61,6 +61,9 @@ export default function GlobalError({
             >
               Try again
             </button>
+            {/* global-error replaces the root layout after a crash, so a full page
+                reload is the intended way home here rather than client navigation. */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/" style={{ color: "#3390fc", alignSelf: "center" }}>
               Go home
             </a>

@@ -10,7 +10,7 @@
     "build": "next build",
     "analyze": "ANALYZE=true next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "test": "vitest run",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
@@ -38,7 +38,7 @@
     "postcss": "8.5.34",
     "prettier": "^3.10.1",
     "tailwindcss": "4.3.5",
-    "typescript": "7.0.2",
+    "typescript": "6.0.3",
     "vitest": "^5.1.2"
   }
 }

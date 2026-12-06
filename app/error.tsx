@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 
 export default function Error({
   error,
@@ -21,7 +22,7 @@ export default function Error({
       <div className="card space-y-4">
         <h1 className="text-xl font-bold">Something went wrong</h1>
         <p className="text-sm text-slate-400">
-          We couldn't load this page. Please try again. If the problem keeps
+          We couldn&apos;t load this page. Please try again. If the problem keeps
           happening, let us know and include the reference ID below.
         </p>
         {error.digest && (
@@ -33,9 +34,9 @@ export default function Error({
           <button onClick={reset} className="btn-primary">
             Try again
           </button>
-          <a href="/" className="btn-secondary">
+          <Link href="/" className="btn-secondary">
             Go home
-          </a>
+          </Link>
           <a href="/contact" className="btn-secondary">
             Report a problem
           </a>
