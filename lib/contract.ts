@@ -310,7 +310,11 @@ async function invokeSigned(
     config.networkPassphrase,
   );
   // Known before submission, so even a lost response can point at the explorer.
-  const hash = signedTx.hash().toString("hex");
+  // stellar-sdk v17 returns the hash as a Uint8Array (not a Buffer), so
+  // `.toString("hex")` would yield comma-separated bytes; hex-encode explicitly.
+  const hash = Array.from(signedTx.hash(), (b) =>
+    b.toString(16).padStart(2, "0"),
+  ).join("");
 
   // Stage 3: submit. From here on a thrown error does not mean the transaction
   // was not applied, so it is reported as "unconfirmed", never as "failed".
