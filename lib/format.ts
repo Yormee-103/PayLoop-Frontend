@@ -21,10 +21,16 @@ export function fromBaseUnits(
   decimals: number = config.tokenDecimals
 ): string {
   const b = typeof base === "bigint" ? base : BigInt(base);
+  // Work on the magnitude: BigInt division truncates toward zero and the
+  // remainder keeps the sign, which produced "-1.-5" for -1.5 and dropped the
+  // sign for values between -1 and 0.
+  const negative = b < 0n;
+  const abs = negative ? -b : b;
   const divisor = 10n ** BigInt(decimals);
-  const whole = b / divisor;
-  const frac = (b % divisor).toString().padStart(decimals, "0").replace(/0+$/, "");
-  return frac ? `${whole}.${frac}` : whole.toString();
+  const whole = abs / divisor;
+  const frac = (abs % divisor).toString().padStart(decimals, "0").replace(/0+$/, "");
+  const sign = negative ? "-" : "";
+  return frac ? `${sign}${whole}.${frac}` : `${sign}${whole}`;
 }
 
 // Locale-aware grouping: "en" uses commas, "fr" uses narrow no-break spaces.
@@ -34,10 +40,14 @@ export function formatAmount(
   locale: string | undefined = undefined
 ): string {
   const human = fromBaseUnits(base, decimals);
-  const [whole, frac] = human.split(".");
+  const negative = human.startsWith("-");
+  const [whole, frac] = (negative ? human.slice(1) : human).split(".");
   const grouped = new Intl.NumberFormat(locale, { useGrouping: true })
     .format(BigInt(whole));
-  return frac ? `${grouped}${decimalSeparator(locale)}${frac}` : grouped;
+  const sign = negative ? "-" : "";
+  return frac
+    ? `${sign}${grouped}${decimalSeparator(locale)}${frac}`
+    : `${sign}${grouped}`;
 }
 
 function decimalSeparator(locale: string | undefined): string {
