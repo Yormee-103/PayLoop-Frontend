@@ -67,8 +67,11 @@ export default function GlobalError({
             <a href="/" style={{ color: "#3390fc", alignSelf: "center" }}>
               Go home
             </a>
+            {/* There is no contact page; problems go to the frontend issue tracker. */}
             <a
-              href="/contact"
+              href="https://github.com/Yormee-103/PayLoop-Frontend/issues/new"
+              target="_blank"
+              rel="noopener noreferrer"
               style={{ color: "#3390fc", alignSelf: "center" }}
             >
               Report a problem

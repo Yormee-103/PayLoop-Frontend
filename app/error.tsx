@@ -3,6 +3,10 @@
 import { useEffect } from "react";
 import Link from "next/link";
 
+// There is no contact page; problems are reported on the frontend issue tracker.
+const REPORT_PROBLEM_URL =
+  "https://github.com/Yormee-103/PayLoop-Frontend/issues/new";
+
 export default function Error({
   error,
   reset,
@@ -34,10 +38,15 @@ export default function Error({
           <button onClick={reset} className="btn-primary">
             Try again
           </button>
-          <Link href="/" className="btn-secondary">
+          <Link href="/" className="btn-ghost">
             Go home
           </Link>
-          <a href="/contact" className="btn-secondary">
+          <a
+            href={REPORT_PROBLEM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost"
+          >
             Report a problem
           </a>
         </div>

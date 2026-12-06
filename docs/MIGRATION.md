@@ -51,8 +51,6 @@ These existed unchanged in PayLoop@612e671 and were fixed in this repository:
 - Lint warnings (no errors): React Compiler rules from eslint-plugin-react-hooks v6+
   are reported as warnings because they flag long-standing patterns (for example
   `setState` inside effects); plus a few unused variables.
-- `app/error.tsx` and `app/global-error.tsx` link to `/contact`, which does not
-  exist, and `error.tsx` uses an undefined `btn-secondary` class.
 
 ## Still to do (each needs an explicit decision)
 
