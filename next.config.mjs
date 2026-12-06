@@ -1,4 +1,5 @@
-import { withSentryConfig } from "@sentry/nextjs";
+// @sentry/nextjs v11 exports the build-time wrapper from the /config subpath.
+import { withSentryConfig } from "@sentry/nextjs/config";
 import { buildSecurityHeaders } from "./lib/security-headers.mjs";
 import bundleAnalyzer from "@next/bundle-analyzer";
 
@@ -61,7 +62,9 @@ function resolveBackendUrl() {
     throw new Error(`BACKEND_URL is not a valid URL: "${raw}"`);
   }
   if (url.protocol !== "https:" && url.protocol !== "http:") {
-    throw new Error(`BACKEND_URL must use http or https, got "${url.protocol}"`);
+    throw new Error(
+      `BACKEND_URL must use http or https, got "${url.protocol}"`,
+    );
   }
   return url.toString().replace(/\/+$/, "");
 }
@@ -96,7 +99,9 @@ const baseConfig = {
 };
 
 // Opt-in bundle report: `npm run analyze` sets ANALYZE=true. Normal builds are unaffected.
-const withBundleAnalyzer = bundleAnalyzer({ enabled: process.env.ANALYZE === "true" });
+const withBundleAnalyzer = bundleAnalyzer({
+  enabled: process.env.ANALYZE === "true",
+});
 const nextConfig = withBundleAnalyzer(baseConfig);
 
 // Sentry wraps the config only when a DSN/org is configured, so local dev and
