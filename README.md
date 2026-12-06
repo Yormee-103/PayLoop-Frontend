@@ -9,9 +9,9 @@ the client funds it, the USDC is released to the freelancer straight away.
 > [Yormee-103/PayLoop](https://github.com/Yormee-103/PayLoop) with its Git
 > history preserved. This repository is now where frontend development happens.
 > It has not been deployed yet: the live app is still served from the original
-> repository until the production cut-over is approved. Some issues inherited
-> from the original code currently block a production build; they are listed in
-> [docs/MIGRATION.md](docs/MIGRATION.md#known-issues-inherited-from-payloop612e671).
+> repository until the production cut-over is approved. The build, lint, tests
+> and formatting issues inherited from the original code have been fixed; see
+> [docs/MIGRATION.md](docs/MIGRATION.md).
 
 ## The PayLoop repositories
 
@@ -77,12 +77,11 @@ npm ci
 BACKEND_URL=http://localhost:3001 npm run dev
 ```
 
-| Command                                  | What it does                               |
-| ---------------------------------------- | ------------------------------------------ |
-| `npm test`                               | Vitest suite (`lib/**/*.test.ts`)          |
-| `node --test "lib/__tests__/*.test.mjs"` | Node test-runner suite (most of the tests) |
-| `npm run lint`, `npm run format:check`   | Lint and formatting checks                 |
-| `npm run build`                          | Production build                           |
+| Command                                | What it does                                                                       |
+| -------------------------------------- | ---------------------------------------------------------------------------------- |
+| `npm test`                             | All tests: `test:unit` (Vitest, `lib/**/*.test.ts`) and `test:node` (`*.test.mjs`) |
+| `npm run lint`, `npm run format:check` | ESLint (flat config) and Prettier checks                                           |
+| `npm run build`                        | Production build (set `BACKEND_URL` first)                                         |
 
 See [docs/MIGRATION.md](docs/MIGRATION.md) for what moved and what remains.
 

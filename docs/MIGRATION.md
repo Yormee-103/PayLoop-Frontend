@@ -27,22 +27,32 @@
 - [x] Build-config fix: `withSentryConfig` is imported from `@sentry/nextjs/config`
       (moved there in `@sentry/nextjs` v11; the old import broke `next build`).
 
-## Known issues inherited from PayLoop@612e671
+## Inherited issues fixed after the migration
 
-These exist unchanged in the original repository and were not introduced by the
-migration. They block a production build and need fixing before deployment.
+These existed unchanged in PayLoop@612e671 and were fixed in this repository:
 
-- `npm run build` fails:
-  - `app/create/page.tsx` imports `dueDateError` and `todayDateInputValue` twice.
-  - `lib/wallet.ts` has `import`/`export` statements after other code (line 84).
-  - Tailwind CSS v4 is installed but `postcss.config.mjs` still uses the v3 plugin
-    setup; Tailwind v4 needs `@tailwindcss/postcss` and its CSS-first configuration.
-- `npm run lint` fails: `next lint` was removed in Next.js 16.
-- `npm test` fails to start: Vitest needs the `vite` package, which is not installed.
-- `node --test "lib/__tests__/*.test.mjs"`: 176 of 184 pass; the same 8 tests fail
-  in the original repository (banks, format, shortAddress, security headers).
-- `npm run format:check` reports files that are not Prettier-formatted (for example
-  `lib/wallet/*`).
+- Build: duplicate imports in `app/create/page.tsx`; a missing `InvoiceCard` import
+  in the dashboard; `lib/wallet.ts` and `WalletProvider` left broken by merges of the
+  multi-wallet work (#34), restored from its last complete version with the later
+  error mapping (#12); Tailwind CSS v4 PostCSS and stylesheet migration.
+- Transaction hash: with stellar-sdk v17 `hash()` returns a `Uint8Array`, so the
+  hex string for explorer links is now built explicitly.
+- Lint: `next lint` (removed in Next.js 16) replaced by the ESLint CLI with a flat
+  config; TypeScript pinned to 6.0.3 because typescript-eslint does not support 7.0.
+- Tests: `vite` installed so Vitest runs; `npm test` runs both suites. Of the 8
+  failing tests, two exposed real bugs (negative amounts in `fromBaseUnits`, bank
+  list order), four had wrong expectations and were corrected, one test could never
+  pass ("case-sensitive" digit codes) and now checks exact matching, and the
+  security-headers file failed only because of the Sentry import.
+- Formatting: the codebase is Prettier-formatted.
+
+## Known remaining items
+
+- Lint warnings (no errors): React Compiler rules from eslint-plugin-react-hooks v6+
+  are reported as warnings because they flag long-standing patterns (for example
+  `setState` inside effects); plus a few unused variables.
+- `app/error.tsx` and `app/global-error.tsx` link to `/contact`, which does not
+  exist, and `error.tsx` uses an undefined `btn-secondary` class.
 
 ## Still to do (each needs an explicit decision)
 
